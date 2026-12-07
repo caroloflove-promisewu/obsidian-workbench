@@ -705,7 +705,8 @@
 .wb-modal-lg .wb-md-toolbar {
   flex: 0 0 auto;
 }
-.wb-modal-lg .wb-note-textarea-lg {
+.wb-modal-lg .wb-note-textarea-lg,
+.wb-modal-lg .wb-rich-note {
   flex: 1 1 auto;
   min-height: 200px; /* 再小就没什么意义了；窗口高时它会远大于此 */
   margin-top: 0;
@@ -794,7 +795,9 @@ body.wb-narrow .wb-modal-lg .wb-modal-body {
   padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 .is-phone .wb-modal-lg .wb-note-textarea-lg,
-body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
+.is-phone .wb-modal-lg .wb-rich-note,
+body.wb-narrow .wb-modal-lg .wb-note-textarea-lg,
+body.wb-narrow .wb-modal-lg .wb-rich-note {
   font-size: 16px; /* iOS 小于 16px 会聚焦放大 */
 }
 @media (max-width: 640px) {
@@ -1368,10 +1371,22 @@ body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
 .wb-md-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   margin: 4px 0 0;
   padding: 0;
+}
+/* 0.5.4：优先一行排下 */
+.wb-md-toolbar-compact {
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.wb-md-toolbar-compact::-webkit-scrollbar { display: none; }
+@media (max-width: 420px) {
+  .wb-md-toolbar-compact { flex-wrap: wrap; }
 }
 .wb-md-tool {
   appearance: none;
@@ -1379,15 +1394,17 @@ body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
   border: 1px solid var(--background-modifier-border);
   background: var(--background-primary);
   color: var(--text-normal);
-  border-radius: 8px;
-  padding: 6px 12px;
-  min-height: 36px;
-  font-size: var(--font-ui-small, 13px);
-  font-weight: 500;
+  border-radius: 7px;
+  padding: 4px 8px;
+  min-height: 30px;
+  min-width: 30px;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  flex: 0 0 auto;
 }
 .wb-md-tool:hover,
 .wb-md-tool:focus-visible {
@@ -1405,9 +1422,10 @@ body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
 }
 .is-phone .wb-md-tool,
 body.wb-narrow .wb-md-tool {
-  min-height: 40px;
-  padding: 8px 14px;
-  font-size: 14px;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 5px 9px;
+  font-size: 13px;
 }
 .wb-md-tool-b {
   font-weight: 800;
@@ -1415,6 +1433,10 @@ body.wb-narrow .wb-md-tool {
 .wb-md-tool-u {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.wb-md-tool-i {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
 }
 .wb-md-sep {
   width: 1px;
@@ -1426,32 +1448,31 @@ body.wb-narrow .wb-md-tool {
 }
 .wb-md-swatches {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
-  padding: 2px 4px;
+  gap: 3px;
+  padding: 2px 3px;
   border-radius: 8px;
   background: var(--background-secondary);
+  flex: 0 0 auto;
+  position: relative;
 }
 .wb-md-swatch-lab {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-right: 2px;
-  user-select: none;
+  display: none; /* 0.5.4 紧凑：不再占「字色/底色」文字 */
 }
 .wb-md-swatch {
   appearance: none;
   -webkit-appearance: none;
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  min-height: 28px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--background-modifier-border);
   background: var(--background-primary);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
@@ -1460,29 +1481,166 @@ body.wb-narrow .wb-md-tool {
   touch-action: manipulation;
 }
 .wb-md-swatch-bg {
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 0;
   color: transparent;
 }
 .wb-md-swatch-clear {
-  border-radius: 6px;
+  border-radius: 5px;
   font-weight: 600;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 12px;
+}
+.wb-md-swatch-more {
+  position: relative;
+  display: inline-flex;
+}
+.wb-md-swatch-more-btn {
+  border-radius: 5px !important;
+  font-size: 12px !important;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.wb-md-swatch-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 130;
+  min-width: 108px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.theme-dark .wb-md-swatch-menu {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.wb-md-swatch-menu.is-open { display: block; }
+.wb-md-swatch-menu-item {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-normal);
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+.wb-md-swatch-menu-item:hover,
+.wb-md-swatch-menu-item:focus-visible {
+  background: var(--background-secondary);
+  outline: none;
+}
+.wb-md-swatch-menu-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  flex: 0 0 auto;
+}
+.wb-md-swatch-menu-dot.is-bg { border-radius: 4px; }
+.wb-md-swatch-menu-clear {
+  color: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border);
+  margin-top: 2px;
+  border-radius: 0 0 7px 7px;
 }
 .wb-md-swatch:active {
   transform: scale(0.94);
 }
 .is-phone .wb-md-swatch,
 body.wb-narrow .wb-md-swatch {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
 }
-.wb-note-textarea.wb-md-need-sel {
+
+/* 首页快速记录富文本：高度与原 textarea 接近 */
+.wb-quick .wb-md-toolbar {
+  margin: 0 0 6px;
+}
+.wb-quick .wb-rich-note.wb-quick-input {
+  min-height: 84px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.wb-note-textarea.wb-md-need-sel,
+.wb-rich-note.wb-md-need-sel {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-orange, #ff9500) 70%, transparent);
   border-color: var(--color-orange, #ff9500);
+}
+
+/* 0.5.3：项目笔记正文 · 所见即所得 */
+.wb-rich-note {
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+}
+.wb-rich-note.is-empty:before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  right: 14px;
+}
+.wb-rich-note {
+  position: relative;
+}
+.wb-rich-note ul,
+.wb-rich-note ol {
+  margin: 0.25em 0 0.25em 1.25em;
+  padding: 0;
+}
+.wb-rich-note li {
+  margin: 0.15em 0;
+}
+.wb-rich-note mark.wb-rn-mark,
+.wb-rich-note mark {
+  background: #ffe566;
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+.wb-rich-note strong,
+.wb-rich-note b {
+  font-weight: 700;
+}
+.wb-rich-note u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.wb-rich-note h1,
+.wb-rich-note h2,
+.wb-rich-note h3,
+.wb-rich-note h4,
+.wb-rich-note h5,
+.wb-rich-note h6 {
+  margin: 0.35em 0 0.2em;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+.wb-rich-note h1 { font-size: 1.45em; }
+.wb-rich-note h2 { font-size: 1.3em; }
+.wb-rich-note h3 { font-size: 1.18em; }
+.wb-rich-note h4 { font-size: 1.08em; }
+.wb-rich-note h5 { font-size: 1.02em; }
+.wb-rich-note h6 { font-size: 0.95em; opacity: 0.92; }
+.wb-rich-note em,
+.wb-rich-note i {
+  font-style: italic;
 }
 
 /* 弹窗里的小标题与快捷日期 */
