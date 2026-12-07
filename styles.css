@@ -1509,8 +1509,8 @@ body.wb-narrow .wb-md-tool {
 .wb-md-color-palette {
   position: fixed;
   z-index: 10000;
-  min-width: 168px;
-  max-width: min(260px, calc(100vw - 16px));
+  min-width: 200px;
+  max-width: min(300px, calc(100vw - 16px));
   padding: 10px;
   border-radius: 12px;
   border: 1px solid var(--background-modifier-border);
@@ -1531,8 +1531,11 @@ body.wb-narrow .wb-md-tool {
 }
 .wb-md-color-palette-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
+}
+@media (max-width: 380px) {
+  .wb-md-color-palette-grid { grid-template-columns: repeat(3, 1fr); }
 }
 .wb-md-color-palette-swatch {
   appearance: none;

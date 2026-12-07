@@ -2,7 +2,7 @@
 
 移动端优先的个人工作台，**直接读写本地库，零后端**。四大端（iPhone / iPad / Windows 桌面 / Windows 笔记本）通过坚果云同步同一份 vault，天然一致。
 
-当前版本 **0.5.5**。
+当前版本 **0.5.6**。
 
 > **同步**：四大端继续用坚果云同步同一库即可（含 iPad）。同一台电脑上请勿同时开「桌面坚果云客户端」与 Obsidian `nutstore-sync`（WebDAV）双通道；冲突走设置 → 维护的合并预览，`*.sync-conflict-*` 副本只提示手清、不自动删合。
 
@@ -238,6 +238,11 @@ obsidian://workbench?action=open&tab=projects
 测试过程中发现并修复的真实缺陷：`isValidDate` 越界进位、`batchProjects` 未知操作静默删除、`setScheduleDone` id 不匹配时误改、`instanceof TFile` 跨环境失效、`cachedRead` 缺失时同步抛错、番茄完成记录误写「收件箱」而非当天日期段（新增 `appendScheduleTodoOn` 修正）、目录改名后 `source::` 联动断言与写入路径不一致。
 
 ## 版本记录
+
+- **0.5.6（`# ` 标题识别 + 色板扩色且不重复主色）** —
+  - **标题**：`# `–`###### `（含全角 `＃`、全角空格）在空格/回车后即时成 H1–H6；兼听 `beforeinput`/`input`/`compositionend`，修 iPad 中文键盘不发 Space keydown 的问题。
+  - **色板**：▾ 弹出的色板**不再包含**工具栏三色；字色/底色各 8 个扩展色 + 清除；仍挂 body fixed。
+  - **测试**：`s19-v056.js`。
 
 - **0.5.5（色板可点 + 列表 Tab 缩进）** —
   - **色板**：▾ 打开挂到 `document.body` 的 fixed 色板（修 iPad 上被弹窗 `overflow:hidden` 裁掉、点了没反应）；字色/底色仍各露 3 主色，色板含更多色与「清除」。
