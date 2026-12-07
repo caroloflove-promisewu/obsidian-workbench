@@ -702,6 +702,9 @@
   font-weight: 600;
   padding: 10px 14px;
 }
+.wb-modal-lg .wb-md-toolbar {
+  flex: 0 0 auto;
+}
 .wb-modal-lg .wb-note-textarea-lg {
   flex: 1 1 auto;
   min-height: 200px; /* 再小就没什么意义了；窗口高时它会远大于此 */
@@ -1359,6 +1362,127 @@ body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
 .wb-note-textarea:focus {
   outline: none;
   border-color: var(--interactive-accent);
+}
+
+/* 0.5.2：项目笔记正文 · Markdown 列表工具栏 */
+.wb-md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.wb-md-tool {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+.wb-md-tool:hover,
+.wb-md-tool:focus-visible {
+  border-color: var(--interactive-accent);
+  color: var(--interactive-accent);
+  outline: none;
+}
+.wb-md-tool:active {
+  transform: scale(0.97);
+  background: var(--background-secondary);
+}
+.theme-dark .wb-md-tool {
+  box-shadow: none;
+  background: var(--background-secondary);
+}
+.is-phone .wb-md-tool,
+body.wb-narrow .wb-md-tool {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.wb-md-tool-b {
+  font-weight: 800;
+}
+.wb-md-tool-u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.wb-md-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 28px;
+  background: var(--background-modifier-border);
+  margin: 0 2px;
+  flex: 0 0 auto;
+}
+.wb-md-swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+.wb-md-swatch-lab {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-right: 2px;
+  user-select: none;
+}
+.wb-md-swatch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.wb-md-swatch-bg {
+  border-radius: 6px;
+  font-size: 0;
+  color: transparent;
+}
+.wb-md-swatch-clear {
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.wb-md-swatch:active {
+  transform: scale(0.94);
+}
+.is-phone .wb-md-swatch,
+body.wb-narrow .wb-md-swatch {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+}
+.wb-note-textarea.wb-md-need-sel {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-orange, #ff9500) 70%, transparent);
+  border-color: var(--color-orange, #ff9500);
 }
 
 /* 弹窗里的小标题与快捷日期 */
