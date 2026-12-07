@@ -23,6 +23,8 @@
   --wb-green: #34c759;
   --wb-orange: #ff9500;
   --wb-red: #ff3b30;
+  /* 0.5.1：进行中且有未勾选待办的项目标题 */
+  --wb-proj-alert: #e0352b;
   --wb-radius: 14px;
   --wb-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   --wb-input-bg: #f5f5f7;
@@ -40,6 +42,8 @@
   --wb-green: #30d158;
   --wb-orange: #ff9f0a;
   --wb-red: #ff453a;
+  /* 0.5.1：深色下略提亮，避免发闷 */
+  --wb-proj-alert: #ff6b63;
   --wb-radius: 14px;
   --wb-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   --wb-input-bg: #2c2c2e;
@@ -468,10 +472,18 @@
   color: var(--wb-muted);
   opacity: 0.75;
 }
-/* 折叠后只留标题行：用 display:none 而不是 max-height，
-   这样内容不会参与布局，「逾期条数」也就不会被撑开 */
+/* 0.5.1：逾期折叠用高度/透明度过渡，避免 display:none 的硬切 */
+.wb-overdue-body {
+  overflow: hidden;
+  max-height: 2400px;
+  opacity: 1;
+  transition: max-height 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.18s ease;
+}
 .wb-overdue.is-closed .wb-overdue-body {
-  display: none;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .wb-overdue-item {
@@ -1005,6 +1017,10 @@ body.wb-narrow .wb-modal-lg .wb-note-textarea-lg {
    两处都挂在 .st-* 上，只维护这一组色值。 */
 .wb-proj-name.st-doing {
   color: var(--color-blue, #4a8cff);
+}
+/* 0.5.1：进行中 + 有未勾选待办 → 红色，压过普通「进行中」蓝 */
+.wb-proj-name.st-doing.has-open-todos {
+  color: var(--wb-proj-alert, var(--wb-red, #ff3b30));
 }
 .wb-proj-name.st-watching {
   color: var(--color-orange, #e8a33d);
@@ -3814,4 +3830,62 @@ body.wb-narrow .wb-modal-head {
 }
 @media (max-width: 640px) {
   .wb-conflict-preview { min-height: 48vh; }
+}
+
+
+/* ============================================================
+   0.5.1 · 动效与专注提醒
+   ============================================================ */
+
+/* 项目卡片：高度变化时更跟手（具体高度由 JS 临时写入） */
+.wb-proj {
+  will-change: height;
+}
+
+/* 今日/逾期行移动时的过渡底色 */
+.wb-today-item {
+  transition: background 0.15s ease, opacity 0.2s ease;
+}
+
+/* 标签页内容轻入场，避免切页时硬闪 */
+.wb-body > .wb-home,
+.wb-body > .wb-proj-host,
+.wb-body > .wb-sched,
+.wb-body > .wb-lists,
+.wb-body > .wb-search {
+  animation: wb-fade-in 0.18s ease;
+}
+@keyframes wb-fade-in {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 番茄完成弹层：更醒目 */
+.wb-modal.wb-pomo-alert {
+  border: 2px solid var(--wb-accent, #0a84ff);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+.wb-pomo-alert-msg {
+  font-size: var(--font-ui-large, 1.15em);
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 4px 0 8px;
+  color: var(--wb-text, var(--text-normal));
+}
+
+/* 热力图 / 番茄时长折叠仍用 display:none（网格大，高度动画在低端机发涩） */
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-body > .wb-home,
+  .wb-body > .wb-proj-host,
+  .wb-body > .wb-sched,
+  .wb-body > .wb-lists,
+  .wb-body > .wb-search {
+    animation: none;
+  }
+  .wb-overdue-body,
+  .wb-today-item,
+  .wb-proj {
+    transition: none !important;
+  }
 }
