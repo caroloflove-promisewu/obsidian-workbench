@@ -265,7 +265,7 @@
 /* ── 快速记录 ─────────────────────────────────────────── */
 .wb-quick-input {
   width: 100%;
-  min-height: 88px;
+  min-height: 220px;
   resize: vertical;
   border-radius: 10px;
   border: 1px solid var(--wb-line);
@@ -830,7 +830,7 @@ body.wb-narrow .wb-modal-lg .wb-rich-note {
   max-height: 90vh;
 }
 .is-phone .wb-quick-input {
-  min-height: 90px;
+  min-height: 180px;
 }
 
 /* ============================================================
@@ -1583,14 +1583,19 @@ body.wb-narrow .wb-md-swatch {
   min-height: 26px;
 }
 
-/* 首页快速记录富文本：高度与原 textarea 接近 */
+/* 首页快速记录富文本：0.5.8 用番茄钟腾出的位置尽量加高 */
 .wb-quick .wb-md-toolbar {
   margin: 0 0 6px;
 }
 .wb-quick .wb-rich-note.wb-quick-input {
-  min-height: 84px;
-  max-height: 220px;
+  min-height: 220px;
+  max-height: min(52vh, 520px);
   overflow-y: auto;
+}
+.is-phone .wb-quick .wb-rich-note.wb-quick-input,
+body.wb-narrow .wb-quick .wb-rich-note.wb-quick-input {
+  min-height: 180px;
+  max-height: min(45vh, 420px);
 }
 .wb-note-textarea.wb-md-need-sel,
 .wb-rich-note.wb-md-need-sel {
@@ -2539,9 +2544,13 @@ body.wb-narrow .wb-md-swatch {
   opacity: 1;
 }
 .wb-mod-peek {
+  display: none;
   font-size: var(--font-ui-smaller);
   color: var(--text-faint);
   padding: 0 0 8px 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2910,6 +2919,35 @@ body.wb-narrow .wb-md-swatch {
   color: var(--text-faint);
   text-align: center;
   margin-top: 2px;
+}
+
+/* ── 0.5.8 清单模块折叠：不重建 DOM，用高度过渡 ─────────── */
+.wb-mod-body {
+  overflow: hidden;
+  max-height: 2400px;
+  opacity: 1;
+  transition: max-height 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.18s ease;
+}
+.wb-mod.is-closed .wb-mod-body {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.wb-mod.is-closed .wb-mod-peek {
+  display: block;
+}
+.wb-sub-body {
+  overflow: hidden;
+  max-height: 1600px;
+  opacity: 1;
+  transition: max-height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.16s ease;
+}
+.wb-sub.is-closed .wb-sub-body {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ── 0.4.5 首页打卡模块 ─────────────────────────────────── */
@@ -4189,4 +4227,29 @@ body.wb-narrow .wb-modal-head {
   .wb-proj {
     transition: none !important;
   }
+}
+
+/* ── 0.5.9 标签栏右侧刷新按钮 ─────────────────────────── */
+.wb-refresh-btn {
+  margin-left: auto;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 34px;
+  padding: 7px 9px;
+}
+.wb-refresh-btn .wb-tab-icon .svg-icon {
+  width: 17px;
+  height: 17px;
+}
+.wb-refresh-btn.is-spinning .wb-tab-icon {
+  animation: wb-refresh-spin 0.7s linear infinite;
+}
+@keyframes wb-refresh-spin {
+  to { transform: rotate(360deg); }
+}
+.is-phone .wb-refresh-btn {
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 6px 6px;
 }

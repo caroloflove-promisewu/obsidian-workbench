@@ -2,7 +2,7 @@
 
 移动端优先的个人工作台，**直接读写本地库，零后端**。四大端（iPhone / iPad / Windows 桌面 / Windows 笔记本）通过坚果云同步同一份 vault，天然一致。
 
-当前版本 **0.5.6**。
+当前版本 **0.5.9**。
 
 > **同步**：四大端继续用坚果云同步同一库即可（含 iPad）。同一台电脑上请勿同时开「桌面坚果云客户端」与 Obsidian `nutstore-sync`（WebDAV）双通道；冲突走设置 → 维护的合并预览，`*.sync-conflict-*` 副本只提示手清、不自动删合。
 
@@ -238,6 +238,12 @@ obsidian://workbench?action=open&tab=projects
 测试过程中发现并修复的真实缺陷：`isValidDate` 越界进位、`batchProjects` 未知操作静默删除、`setScheduleDone` id 不匹配时误改、`instanceof TFile` 跨环境失效、`cachedRead` 缺失时同步抛错、番茄完成记录误写「收件箱」而非当天日期段（新增 `appendScheduleTodoOn` 修正）、目录改名后 `source::` 联动断言与写入路径不一致。
 
 ## 版本记录
+
+- **0.5.9** —
+  - 项目笔记再次保存不再重复，嵌套列表空项回车不再丢掉子项。
+  - 取消首页和设置里的番茄钟；快速记录正文框加高。
+  - 各板块修改后减少整页空白闪跳。
+  - 标签栏最右边增加整页刷新按钮。
 
 - **0.5.6（`# ` 标题识别 + 色板扩色且不重复主色）** —
   - **标题**：`# `–`###### `（含全角 `＃`、全角空格）在空格/回车后即时成 H1–H6；兼听 `beforeinput`/`input`/`compositionend`，修 iPad 中文键盘不发 Space keydown 的问题。
